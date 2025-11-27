@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>Cadastro de Novo Livro</title>
+</h:head>
+<h:body>
+    <h2>Cadastro de Novo Livro</h2>
+
+    <h:form>
+        <h:messages globalOnly="true" />
+        
+        <h:panelGrid columns="2">
+            <h:outputLabel for="titulo" value="Título:" />
+            <h:inputText id="titulo" value="#{cadastroLivroBean.novoLivro.titulo}" required="true" />
+
+            <h:outputLabel for="isbn" value="ISBN:" />
+            <h:inputText id="isbn" value="#{cadastroLivroBean.novoLivro.isbn}" />
+            
+            <h:outputLabel for="autor" value="Autor (Existente):" />
+            <h:selectOneMenu id="autor" value="#{cadastroLivroBean.autorSelecionadoId}" required="true">
+                <f:selectItem itemLabel="Selecione um Autor" itemValue="" noSelectionOption="true" />
+                
+                <f:selectItems value="#{cadastroLivroBean.listaAutores}" 
+                               var="autor" 
+                               itemLabel="#{autor.nome}" 
+                               itemValue="#{autor.id}" />
+            </h:selectOneMenu>
+        </h:panelGrid>
+        
+        <br/>
+        
+        <h:commandButton value="Cadastrar Livro" action="#{cadastroLivroBean.cadastrar}" />
+    </h:form>
+    
+    <p><h:link outcome="/index" value="Voltar para a Home"/></p>
+</h:body>
+</html>

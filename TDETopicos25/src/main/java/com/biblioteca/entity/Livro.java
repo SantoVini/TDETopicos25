@@ -37,6 +37,13 @@ public class Livro {
     @OneToMany(mappedBy = "livro", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Emprestimo> emprestimos = new ArrayList<Emprestimo>();
 
+    // StatusLivro.java
+    public enum StatusLivro {
+        DISPONIVEL,
+        INDISPONIVEL, // Ocupado, em empréstimo
+        RESERVADO 
+    }
+
     // Construtores
     public Livro() {}
 
@@ -45,6 +52,9 @@ public class Livro {
         this.isbn = isbn;
         this.autor = autor;
     }
+
+    @Enumerated(EnumType.STRING)
+    private StatusLivro status = StatusLivro.DISPONIVEL; // Default
 
     // Getters e Setters
     public String getTitulo() {

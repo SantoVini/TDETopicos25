@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+
+</h:head>
+<h:body>
+<h3>CritiqueHub - Informações de Autenticação</h3>
+
+    <ul>
+        <li>#{loginController.isLogged}</li>
+        <li>#{loginController.userPrincipal}</li>
+        <li>#{loginController.username}</li>
+        <li>ADMIN: #{loginController.hasRole("ADMIN")}</li>
+        <li>USUARIO: #{loginController.hasRole("USUARIO")}</li>
+        <li>SUPERVISOR: #{loginController.hasRole("SUPERVISOR")}</li>
+
+    </ul>
+
+    <h:form>
+        <h:commandButton value="Somente Admins" action="#{adminController.somenteAdmins}" />
+        <h:commandButton value="Somente Supervisores" action="#{adminController.somenteSupervisores}" />
+    </h:form>
+
+</h:body>
+</html>

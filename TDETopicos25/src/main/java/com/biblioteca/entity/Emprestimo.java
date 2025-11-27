@@ -32,6 +32,9 @@ public class Emprestimo {
     @JoinColumn(name = "livro_id", nullable = false)
     private Livro livro;
 
+    @ManyToOne // O leitor que fez o empréstimo (usuário logado)
+    private Usuario usuario;
+
     // Construtores
     public Emprestimo() {}
 

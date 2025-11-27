@@ -3,6 +3,7 @@ package com.biblioteca.controller;
 import com.biblioteca.entity.Autor;
 import com.biblioteca.entity.Emprestimo;
 import com.biblioteca.entity.Livro;
+import com.biblioteca.controller.LogoutController;
 import com.biblioteca.service.BibliotecaService;
 import jakarta.annotation.PostConstruct;
 import jakarta.faces.view.ViewScoped;
@@ -19,6 +20,9 @@ public class BibliotecaBean implements Serializable {
     // Variáveis privadas
     @Inject
     private BibliotecaService bibliotecaService;
+
+    @Inject
+    private LogoutController LogoutController;
 
     private List<Autor> autores;
     private List<Livro> livros;
@@ -57,6 +61,11 @@ public class BibliotecaBean implements Serializable {
         } catch (Exception e) {
             System.out.println("Erro ao carregar estisticas: " + e.getMessage());
         }
+    }
+
+    public String encerrarSessao() {
+        // Chama o método de logout do seu controlador injetado
+        return LogoutController.logout();
     }
 
     // Métodos públicos
