@@ -1,0 +1,52 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:f="jakarta.faces.core"
+                xmlns:p="http://primefaces.org/ui">
+    <h:form id="userSessionForm">
+        <p:card style="width: 25rem; margin: 2em auto; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            <f:facet name="title">
+                <i class="pi pi-user" style="margin-right: 8px;"/>
+                Sessão do Usuário
+            </f:facet>
+            <f:facet name="subtitle">
+                Status atual da conexão
+            </f:facet>
+
+            <p:panelGrid columns="2" layout="flex"
+                         columnClasses="col-12 md:col-6 font-bold, col-12 md:col-6"
+                         contentStyleClass="ui-fluid">
+
+                <h:outputText value="Nome:"/>
+                <h:outputText value="#{userSession.userName != null ? userSession.userName : 'Anônimo'}"
+                              style="font-weight: bold; color: var(--primary-color)"/>
+
+                <h:outputText value="Autenticado:"/>
+                <p:tag value="Sim" severity="success" icon="pi pi-check" rendered="#{userSession.authenticated}"/>
+                <p:tag value="Não" severity="danger" icon="pi pi-times" rendered="#{!userSession.authenticated}"/>
+
+                <h:outputText value="Permissão Admin:"/>
+                <h:panelGroup>
+                    <i class="pi #{userSession.admin ? 'pi-check-circle text-green-500' : 'pi-times-circle text-gray-400'}"
+                       style="font-size: 1.2rem"/>
+                </h:panelGroup>
+
+                <h:outputText value="Permissão Usuário:"/>
+                <h:panelGroup>
+                    <i class="pi #{userSession.user ? 'pi-check-circle text-green-500' : 'pi-times-circle text-gray-400'}"
+                       style="font-size: 1.2rem"/>
+                </h:panelGroup>
+
+                <h:outputText value="Context Path:"/>
+                <h:outputText value="#{empty userSession.requestContextPath ? '/' : userSession.requestContextPath}"
+                              style="font-weight: bold; color: var(--primary-color);"
+                              title="#{empty userSession.requestContextPath ? '/' : userSession.requestContextPath}" />
+
+            </p:panelGrid>
+
+            <f:facet name="footer">
+                <p:commandButton icon="pi pi-refresh" value="Atualizar" update="@form" styleClass="ui-button-outlined"/>
+            </f:facet>
+        </p:card>
+    </h:form>
+</ui:composition>

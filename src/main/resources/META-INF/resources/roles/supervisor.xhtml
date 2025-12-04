@@ -1,0 +1,21 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/templates/main.xhtml">
+
+    <ui:define name="title">Área do SUPERVISOR</ui:define>
+    <ui:define name="content">
+        <p:card styleClass="shadow-4 p-4 surface-card border-round" style="max-width:800px;">
+            <div class="flex align-items-start gap-3">
+                <i class="pi pi-lock text-3xl" style="color: #64B5F6;" />
+                <div>
+                    <div class="text-900 text-xl font-medium">Área do Supervisor</div>
+                    <div class="text-600">Esta página só pode ser acessada por usuários com a role <strong>SUPERVISOR</strong>.</div>
+                </div>
+            </div>
+        </p:card>
+
+        <h3 class="mt-4">Conteúdo da página</h3>
+
+    </ui:define>
+</ui:composition>

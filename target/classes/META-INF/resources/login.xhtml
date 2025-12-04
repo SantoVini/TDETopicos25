@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/templates/login.xhtml">
+
+    <ui:define name="title">Login</ui:define>
+
+    <ui:define name="content">
+        <div class="flex align-items-center justify-content-center min-h-screen surface-ground">
+            <p:card styleClass="shadow-4 p-4 surface-card border-round w-full" style="max-width: 500px;">
+
+                <div class="text-center mb-5">
+                    <div class="text-900 text-3xl font-medium mb-3">Bem-vindo</div>
+                    <span class="text-600 font-medium">Faça login para continuar</span>
+                </div>
+
+                <form id="j_security_check"  action="${pageContext.request.contextPath}/j_security_check" method="post">
+                    <div class="flex flex-column gap-3">
+
+                        <p:staticMessage severity="error"
+                                         summary="Falha no Login"
+                                         detail="Verifique seu usuário e senha e tente novamente."
+                                         rendered="#{not empty param.failed}" />
+
+                        <div class="flex flex-column gap-2">
+                            <p:outputLabel for="j_username" value="Usuário" styleClass="text-900 font-medium"/>
+                            <p:inputText id="j_username" name="j_username" styleClass="w-full"/>
+                        </div>
+
+                        <div class="flex flex-column gap-2">
+                            <p:outputLabel for="j_password" value="Senha" styleClass="text-900 font-medium"/>
+                            <p:password id="j_password" name="j_password" required="true" toggleMask="true" styleClass="w-full"/>
+                        </div>
+
+                        <div class="flex align-items-center justify-content-between mt-2">
+                            <div class="flex align-items-center gap-2">
+                                <p:selectBooleanCheckbox id="rememberme"/>
+                                <p:outputLabel for="rememberme" value="Lembrar-me" styleClass="text-600"/>
+                            </div>
+                            <a class="font-medium no-underline text-blue-500 cursor-pointer">Esqueceu a senha?</a>
+                        </div>
+
+                        <p:commandButton value="Entrar" type="submit" form="@(#j_security_check)" ajax="false"
+                                         styleClass="w-full py-2 font-medium text-lg mt-2"/>
+                    </div>
+                </form>
+            </p:card>
+        </div>
+    </ui:define>
+
+</ui:composition>

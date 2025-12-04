@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title><ui:insert name="title">Quarkus Security</ui:insert></title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"/>
+
+    <h:outputStylesheet library="webjars" name="primeflex/4.0.0/primeflex.min.css"/>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--surface-ground);
+            font-family: var(--font-family), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+
+    <ui:insert name="head"/>
+</h:head>
+
+<h:body>
+    <div class="flex flex-column min-h-screen">
+
+        <main class="flex-grow-1 p-4">
+            <ui:insert name="content"/>
+        </main>
+
+    </div>
+</h:body>
+
+</html>

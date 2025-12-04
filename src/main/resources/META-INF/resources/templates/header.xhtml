@@ -1,0 +1,60 @@
+<!-- src/main/resources/META-INF/resources/templates/header.xhtml -->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:h="jakarta.faces.html">
+
+    <div class="text-white shadow-4 h-4rem flex align-items-center px-4 justify-content-between relative z-2"
+         style="background-color: #1e1e1e;">
+
+        <div class="flex align-items-center gap-3">
+            <i class="pi pi-shield text-2xl" style="color: #64B5F6;"/>
+            <a href="#{userSession.requestContextPath}/index.xhtml" class="text-xl font-bold no-underline text-white">Quarkus - Lab Segurança</a>
+        </div>
+
+        <div class="flex align-items-center gap-3">
+            <!-- Links condicionais por role -->
+            <h:panelGroup rendered="#{userSession.user}">
+                <a href="#{userSession.requestContextPath}/roles/usuario.xhtml" class="text-gray-200 text-sm hidden md:block">Área do Usuário</a>
+            </h:panelGroup>
+
+            <h:panelGroup rendered="#{userSession.admin}">
+                <a href="#{userSession.requestContextPath}/roles/admin.xhtml" class="text-gray-200 text-sm hidden md:block">Área do Administrador</a>
+            </h:panelGroup>
+
+            <h:panelGroup>
+                <a href="#{userSession.requestContextPath}/roles/supervisor.xhtml" class="text-gray-200 text-sm hidden md:block">Área do Supervisor</a>
+            </h:panelGroup>
+
+            <!-- Quando autenticado, mostra o nome do usuário e o botão de logout -->
+            <h:panelGroup rendered="#{userSession.authenticated}">
+                <span class="text-gray-200 text-sm hidden md:block">#{userSession.userName}</span>
+
+                <h:form>
+                    <p:commandButton icon="pi pi-sign-out"
+                                     title="Sair"
+                                     action="#{logoutController.logout}"
+                                     ajax="false"
+                                     styleClass="p-button-outlined p-button-sm text-white"/>
+                </h:form>
+
+                <p:avatar icon="pi pi-user"
+                          styleClass="surface-700 text-white"
+                          shape="circle"
+                          style="background-color: #424242; border: 1px solid #666;"/>
+            </h:panelGroup>
+
+            <!-- Quando não autenticado, mostra link para login e avatar neutro -->
+            <h:panelGroup rendered="#{not userSession.authenticated}">
+                <a href="#{userSession.requestContextPath}/login.xhtml"
+                   class="text-gray-200 text-sm hidden md:block">Entrar</a>
+
+                <p:avatar icon="pi pi-user"
+                          styleClass="surface-700 text-white"
+                          shape="circle"
+                          style="background-color: #424242; border: 1px solid #666;"/>
+            </h:panelGroup>
+        </div>
+    </div>
+
+</ui:composition>
